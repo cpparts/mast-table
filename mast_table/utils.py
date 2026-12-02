@@ -91,13 +91,17 @@ def slide_or_select(
 
 def step_size(
     vmin,
-    vmax
+    vmax,
+    num_py_type
 ):
     """Return stepsize for range of values."""
     rng = vmax-vmin
-    step = rng/5 if rng <= 1 else 0.1
-    decimals = max(0, int(-math.floor(math.log10(step)))) if step < 1 else 0
-    return round(step, decimals)
+    if num_py_type == int:
+        return 1
+    else:
+        step = rng/5 if rng <= 1 else 0.1
+        decimals = max(0, int(-math.floor(math.log10(step)))) if step < 1 else 0
+        return round(step, decimals)
 
 
 def build_select_items(col):
