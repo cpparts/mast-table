@@ -159,7 +159,23 @@ class MastTable:
 
     @property
     def selected_rows_table(self):
+        """
+        Returns
+        -------
+        `~astropy.table.table.Table`
+            Table containing all of the selected rows in the table.
+        """
         return self.table[self._selected_mask]
+
+    @property
+    def filtered_rows_table(self):
+        """
+        Returns
+        -------
+        `~astropy.table.table.Table`
+            Table containing all of the filtered rows in the table.
+        """
+        return self.table[self.filter_mask]
 
     @property
     def items(self):
