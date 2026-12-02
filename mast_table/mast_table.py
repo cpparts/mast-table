@@ -20,7 +20,7 @@ from mast_table.components import (
     CrossFilterSelect, FilterModeButtons
 )
 from mast_table.utils import (
-    operator_map, table_range,
+    operator_map, num_py_type, table_range,
     slide_or_select, step_size, build_select_items,
     build_select_filter_preview,
 )
@@ -908,11 +908,13 @@ def MastTableView(
                     comparison = operator_map[pending_mode]
                     slider_mask = comparison(filtered_table[pending_column], pending_value)
 
+                    num_type = num_py_type(table, pending_column)
+
                     slider_args = {
                         "label": "",
                         "min": vmin,
                         "max": vmax,
-                        "step": step_size(vmin, vmax),
+                        "step": step_size(vmin, vmax, num_type),
                         "thumb_label": False,
                         "tick_labels": False,
                         "color": "primary",

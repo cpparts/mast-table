@@ -6,8 +6,8 @@ import solara
 
 from astropy.table import Table
 from mast_table.utils import (
-    operator_map, table_filter_values, table_range,
-    step_size, build_select_filter_preview,
+    operator_map, num_py_type, table_filter_values,
+    table_range, step_size, build_select_filter_preview,
 )
 
 from mast_table.components.cross_filter_select import Select
@@ -479,11 +479,13 @@ def CrossFilterSlider(
             """
         )
 
+        num_type = num_py_type(table, column)
+
         slider_args = {
             "label": "",
             "min": vmin,
             "max": vmax,
-            "step": step_size(vmin, vmax),
+            "step": step_size(vmin, vmax, num_type),
             "thumb_label": False,
             "tick_labels": False,
             "color": "primary",
@@ -498,7 +500,7 @@ def CrossFilterSlider(
                 value=filter_value,
                 min=vmin,
                 max=vmax,
-                step=step_size(vmin, vmax),
+                step=step_size(vmin, vmax, num_type),
                 on_value=set_filter_value,
             )
 
