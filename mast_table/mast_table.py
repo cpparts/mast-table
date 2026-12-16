@@ -157,8 +157,7 @@ class MastTable:
         mask[np.asarray(value, dtype=int)] = True
         self.selected_mask = mask
 
-    @property
-    def selected_rows_table(self):
+    def get_selected_rows_table(self):
         """
         Returns
         -------
@@ -167,8 +166,7 @@ class MastTable:
         """
         return self.table[self._selected_mask]
 
-    @property
-    def filtered_rows_table(self):
+    def get_filtered_rows_table(self):
         """
         Returns
         -------

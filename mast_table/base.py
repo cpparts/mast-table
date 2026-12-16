@@ -346,8 +346,7 @@ class BaseMastTable(VuetifyTemplate):
         for func in self.row_select_callbacks:
             func(msg)
 
-    @property
-    def selected_rows_table(self):
+    def get_selected_rows_table(self):
         """
         `~astropy.table.Table` of only the selected rows.
         """
@@ -359,7 +358,7 @@ class BaseMastTable(VuetifyTemplate):
         viz = jd.gca()
 
         with viz.batch_load():
-            for filename in self.selected_rows_table['filename']:
+            for filename in self.get_selected_rows_table()['filename']:
                 _download_from_mast(filename)
                 viz.load(filename, format="Image")
 
@@ -382,7 +381,7 @@ class BaseMastTable(VuetifyTemplate):
 
         mal = gca()
 
-        for filename in self.selected_rows_table['filename']:
+        for filename in self.get_selected_rows_table()['filename']:
             _download_from_mast(filename)
             mal.delayed_add_fits(filename)
 

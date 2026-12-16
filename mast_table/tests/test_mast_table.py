@@ -151,6 +151,7 @@ def test_show_invalid_locs(mast_observation_table):
     ):
         mast_table.show(loc="invalid")
 
+
 def test_filtered_rows_table(mast_observation_table):
     """
     Test that the filtered_rows_table method correctly returns an astropy table
@@ -158,5 +159,5 @@ def test_filtered_rows_table(mast_observation_table):
     """
     mast_table = MastTable(mast_observation_table)
 
-    filtered = mast_table.filtered_rows_table
+    filtered = mast_table.get_filtered_rows_table()
     assert isinstance(filtered, Table) and len(filtered) == len(mast_observation_table)
