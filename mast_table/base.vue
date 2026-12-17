@@ -305,6 +305,34 @@
   padding: 0 20px;
 }
 
+/* sticky selection column */
+/* sticky header cell */
+.base-mast-data-table :deep(thead tr th:first-child) {
+  position: sticky;
+  left: 0;
+  background-color: light-dark(#b4dbe9, #013b4d);
+  box-shadow: inset -1px 0 0 rgba(var(--v-border-color), var(--v-border-opacity));
+}
+/* sticky body cells */
+.base-mast-data-table :deep(tbody tr td:first-child) {
+  position: sticky;
+  left: 0;
+  background-color: rgb(var(--v-theme-surface));
+  box-shadow: inset -1px 0 0 rgba(var(--v-border-color), var(--v-border-opacity));
+}
+/* alternating rows coloring */
+.base-mast-data-table :deep(tbody tr:nth-child(even) td:first-child) {
+  background: light-dark(#f1f2f7, black);
+}
+.base-mast-data-table :deep(tbody tr:nth-child(odd) td:first-child) {
+  background: light-dark(white, #172a32);
+}
+/* selected rows coloring */
+.base-mast-data-table :deep(tbody tr:has(.v-selection-control--dirty) td:first-child) {
+  background-color: #bdf0fd;
+  color: black;
+}
+
 </style>
 
 <style>
