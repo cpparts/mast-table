@@ -150,3 +150,14 @@ def test_show_invalid_locs(mast_observation_table):
         match="Invalid loc provided. Must be 'inline', 'sidecar', or 'popout'."
     ):
         mast_table.show(loc="invalid")
+
+
+def test_filtered_rows_table(mast_observation_table):
+    """
+    Test that the filtered_rows_table method correctly returns an astropy table
+    of expected length.
+    """
+    mast_table = MastTable(mast_observation_table)
+
+    filtered = mast_table.get_filtered_rows_table()
+    assert isinstance(filtered, Table) and len(filtered) == len(mast_observation_table)

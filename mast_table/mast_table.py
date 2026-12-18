@@ -157,9 +157,23 @@ class MastTable:
         mask[np.asarray(value, dtype=int)] = True
         self.selected_mask = mask
 
-    @property
-    def selected_rows_table(self):
+    def get_selected_rows_table(self):
+        """
+        Returns
+        -------
+        `~astropy.table.table.Table`
+            Table containing all of the selected rows in the table.
+        """
         return self.table[self._selected_mask]
+
+    def get_filtered_rows_table(self):
+        """
+        Returns
+        -------
+        `~astropy.table.table.Table`
+            Table containing all of the filtered rows in the table.
+        """
+        return self.table[self.filter_mask]
 
     @property
     def items(self):
