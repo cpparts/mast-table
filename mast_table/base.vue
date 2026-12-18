@@ -127,6 +127,8 @@
       v-model:options="table_options"
       class="base-mast-data-table elevation-2"
       density="compact"
+      fixed-header
+      fixed-footer
     >
       <template
         v-for="header in headers.filter(h => headers_visible.includes(h.key))"
@@ -190,12 +192,12 @@
 }
 
 /* header */
-:deep(.base-mast-data-table thead) {
-  background-color: light-dark(#b4dbe9, #013b4d);
-}
-:deep(.base-mast-data-table thead th) {
+.base-mast-data-table.v-table--fixed-header :deep(th.v-data-table__th) {
   background-color: light-dark(#b4dbe9, #013b4d);
   color: light-dark(black, white);
+}
+.base-mast-data-table :deep(thead tr) {
+  background-color: light-dark(#b4dbe9, #013b4d);
 }
 
 /* sortable column icons */
@@ -307,11 +309,14 @@
 
 /* sticky selection column */
 /* sticky header cell */
-.base-mast-data-table :deep(thead tr th:first-child) {
+.base-mast-data-table :deep(th.v-data-table__th:first-child) {
   position: sticky;
   left: 0;
+  z-index: 3;
   background-color: light-dark(#b4dbe9, #013b4d);
-  box-shadow: inset -1px 0 0 rgba(var(--v-border-color), var(--v-border-opacity));
+  box-shadow:
+    inset -1px 0 0 rgba(var(--v-border-color), var(--v-border-opacity)),
+    inset 0 -1px 0 rgba(var(--v-border-color), var(--v-border-opacity));
 }
 /* sticky body cells */
 .base-mast-data-table :deep(tbody tr td:first-child) {
@@ -331,6 +336,11 @@
 .base-mast-data-table :deep(tbody tr:has(.v-selection-control--dirty) td:first-child) {
   background-color: #bdf0fd;
   color: black;
+}
+
+/* set table max-height so it's flexible for short tables and reasonably tall for long tables */
+.base-mast-data-table :deep(.v-table__wrapper) {
+  max-height: calc(100vh - 250px);
 }
 
 </style>
