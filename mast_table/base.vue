@@ -130,6 +130,35 @@
       fixed-header
       fixed-footer
     >
+      <template #header.data-table-select>
+        <div class="d-flex align-center">
+          <v-checkbox-btn
+            :model-value="server_items_length > 0 && selected_rows.length === server_items_length"
+            :indeterminate="selected_rows.length > 0 && selected_rows.length < server_items_length"
+            @click.stop.prevent="select_page(!(items.length > 0 && items.every(item => selected_rows.includes(item._unique_row_index))))"
+          />
+          <v-menu location="bottom start">
+            <template #activator="{ props }">
+              <v-btn
+                v-bind="props"
+                icon="mdi-menu-down"
+                size="x-small"
+                variant="text"
+                density="compact"
+                class="ml-n2"
+              />
+            </template>
+
+            <v-list density="compact">
+              <v-list-item title="Select Page" @click="select_page(true)" />
+              <v-list-item title="Select All" @click="select_all(true)" />
+              <v-list-item title="Deselect Page" @click="select_page(false)" />
+              <v-list-item title="Deselect All" @click="select_all(false)" />
+            </v-list>
+          </v-menu>
+        </div>
+      </template>
+
       <template
         v-for="header in headers.filter(h => headers_visible.includes(h.key))"
         v-slot:[`header.${header.key}`]="{
@@ -324,6 +353,12 @@
   left: 0;
   background-color: rgb(var(--v-theme-surface));
   box-shadow: inset -1px 0 0 rgba(var(--v-border-color), var(--v-border-opacity));
+}
+/* center-aligned selection boxes */
+.base-mast-data-table :deep(tbody tr td:first-child > *) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 /* alternating rows coloring */
 .base-mast-data-table :deep(tbody tr:nth-child(even) td:first-child) {

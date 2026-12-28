@@ -387,6 +387,20 @@ class BaseMastTable(VuetifyTemplate):
 
         return mal
 
+    def vue_select_all(self, additive_flag):
+        if additive_flag:
+            self.selected_rows = self.table["_unique_row_index"].astype("str").tolist()
+        else:
+            self.selected_rows = []
+
+    def vue_select_page(self, additive_flag):
+        current_page_idxs = [row[self.item_key] for row in self.items]
+        if additive_flag:
+            updated = list(set(self.selected_rows + current_page_idxs))
+        else:
+            updated = [val for val in self.selected_rows if val not in current_page_idxs]
+        self.selected_rows = updated
+
     @observe('mission')
     def _on_mission_update(self, msg={}):
         self.enable_load_in_app = msg['new'] == 'list_products'
